@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Showcase</title>
+  <style>
+    :root {
+      --bg-start: #f2eee7;
+      --bg-end: #e2d8c7;
+      --surface: rgba(255, 252, 247, 0.85);
+      --surface-strong: #fffaf3;
+      --text: #201b18;
+      --muted: #6f665f;
+      --accent: #d96c3f;
+      --accent-soft: #f0c48d;
+      --line: rgba(32, 27, 24, 0.08);
+      --shadow: 0 24px 60px rgba(75, 53, 32, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(217, 108, 63, 0.18), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(240, 196, 141, 0.28), transparent 24%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      padding: 32px 18px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .brand {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: rgba(217, 108, 63, 0.12);
+      color: #b45127;
+    }
+
+    .hero {
+      padding: 58px 48px 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(32, 27, 24, 0.06);
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.7rem, 7vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+    }
+
+    .hero p,
+    .tile p,
+    .tile span {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding: 12px 28px 34px;
+    }
+
+    .tile {
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(75, 53, 32, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 44px rgba(75, 53, 32, 0.14);
+    }
+
+    .tile img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-copy {
+      padding: 22px;
+    }
+
+    .tile strong {
+      display: block;
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(217, 108, 63, 0.1);
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-note {
+      padding: 0 28px 34px;
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 42px 22px 18px;
+      }
+
+      .gallery,
+      .footer-note {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Future Pulse</a>
+      <nav>
+        <a href="index.html">News</a>
+        <a class="active" href="showcase.html">Showcase</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Visual Showcase</div>
+      <h1>Images of the New AI Wave</h1>
+      <p>
+        A curated gallery-style page that highlights the feel of modern AI platforms and technologies through strong,
+        clean visuals and short descriptions.
+      </p>
+    </section>
+
+    <section class="gallery">
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" alt="Abstract visualization representing multimodal AI">
+        <div class="tile-copy">
+          <strong>Multimodal Assistants</strong>
+          <p>Systems that can work across text, images, voice, and video to create more natural and capable interactions.</p>
+          <span class="tag">Vision + Audio + Text</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" alt="Robot and modern automation technology">
+        <div class="tile-copy">
+          <strong>AI Robotics</strong>
+          <p>Machines that combine computer vision, planning, and language understanding to act with more precision.</p>
+          <span class="tag">Smart Automation</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Modern creative workspace with digital tools">
+        <div class="tile-copy">
+          <strong>Creative Platforms</strong>
+          <p>Image, music, and video tools are helping creators move from idea to polished result much faster.</p>
+          <span class="tag">Design and Media</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1200&q=80" alt="Healthcare technology and digital analysis">
+        <div class="tile-copy">
+          <strong>Healthcare AI</strong>
+          <p>Pattern recognition and document support are making medical workflows more informed and efficient.</p>
+          <span class="tag">Clinical Insight</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Global network representing AI infrastructure">
+        <div class="tile-copy">
+          <strong>AI Infrastructure</strong>
+          <p>Cloud-scale systems and specialized hardware are powering the next generation of larger, faster models.</p>
+          <span class="tag">Scale and Speed</span>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=80" alt="Code and interface representing AI tools for work">
+        <div class="tile-copy">
+          <strong>Workplace Copilots</strong>
+          <p>Assistive platforms are helping people write, analyze, summarize, code, and automate repetitive work.</p>
+          <span class="tag">Everyday Productivity</span>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">
+      Want the story behind this mini-site? Visit the <a href="about.html">about page</a> or return to the <a href="index.html">news page</a>.
+    </p>
+  </main>
+</body>
+</html>
